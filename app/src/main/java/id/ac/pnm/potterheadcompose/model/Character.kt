@@ -1,7 +1,11 @@
 package id.ac.pnm.potterheadcompose.model
 
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
+@Entity("characters")
 data class Character(
 
 	@field:SerializedName("image")
@@ -10,8 +14,8 @@ data class Character(
 	@field:SerializedName("birthdate")
 	val birthdate: String? = null,
 
-	@field:SerializedName("children")
-	val children: List<String?>? = null,
+//	@field:SerializedName("children")
+//	val children: List<String?>? = null,
 
 	@field:SerializedName("nickname")
 	val nickname: String? = null,
@@ -19,9 +23,11 @@ data class Character(
 	@field:SerializedName("fullName")
 	val fullName: String? = null,
 
+	@PrimaryKey
 	@field:SerializedName("index")
-	val index: Int? = null,
+	val index: Int = 0,
 
+	@ColumnInfo("hogwarts_house")
 	@field:SerializedName("hogwartsHouse")
 	val hogwartsHouse: String? = null,
 

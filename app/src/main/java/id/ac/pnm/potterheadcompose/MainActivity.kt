@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        val db = AppDatabase.getDatabase(applicationContext)
+
         setContent {
 
             val listCharacter : MutableList<Character> = mutableStateListOf()
@@ -40,9 +42,18 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
                     LaunchedEffect(Unit) {
-                        val response = ChracterApi.serviceCharacter.getAllCharacters()
-                        listCharacter.clear()
-                        listCharacter.addAll(response)
+                        val response = db.characterDao().getCharacters()
+                        if (response.isEmpty()){
+                            val onlineResponse = ChracterApi.serviceCharacter.getAllCharacters()
+                            db.characterDao().insert(*onlineResponse.toTypedArray())
+
+                            listCharacter.clear()
+                            listCharacter.addAll(onlineResponse)
+                        } else {
+                            listCharacter.clear()
+                            listCharacter.addAll(response)
+                        }
+
                     }
 
                     LazyColumn {
@@ -83,7 +94,6 @@ fun ItemBook(character: Character, modifier: Modifier = Modifier) {
 
             Text(
                 text = character.birthdate ?: "",
-//                modifier = modifier
             )
 
         }
